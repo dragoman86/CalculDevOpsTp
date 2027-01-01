@@ -4,7 +4,7 @@ from app import calculer_total
 
 class TestTotal(unittest.TestCase):
     def test_remise(self):
-        self.assertEqual(calculer_total(100, 10), 80.0)
+        self.assertEqual(calculer_total(100, 10), 90.0)
 
     def test_sans_remise(self):
         self.assertEqual(calculer_total(100, 0), 100.0)
