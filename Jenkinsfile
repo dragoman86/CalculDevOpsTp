@@ -23,6 +23,32 @@ pipeline {
                 sh 'docker build -t calc-api:${BUILD_NUMBER} .'
             }
         }
+
+        stage('Preproduction') {
+            agent any
+            steps {
+                sh 'TAG=$BUILD_NUMBER PORT=8001 docker compose -p preprod up -d --no-build --wait'
+
+                sh 'TAG=$BUILD_NUMBER PORT=8001 docker compose -p preprod exec -T web python -c "import urllib.request, sys; print(urllib.request.urlopen(sys.argv[1]).read().decode())" http://localhost:8000/add/2/3'
+            }
+        }
+
+        stage('Validation') {
+            agent none
+            steps {
+                timeout(time: 1, unit: 'HOURS') {
+                input message: 'Deployer en production ?'
+                }
+            }
+        }
+
+        stage('Production') {
+            agent any
+            steps {
+                sh 'TAG=$BUILD_NUMBER PORT=8000 docker compose -p calc up -d --no-build --wait'
+                sh 'TAG=$BUILD_NUMBER PORT=8000 docker compose -p calc ps'
+            }
+        }
     }
 
     post {
