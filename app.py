@@ -2,6 +2,11 @@ import json
 import logging
 from pathlib import Path
 VERSION = "1.2"
+
+def addition(a, b):
+    """Retourne la somme de deux entiers pour l'API web."""
+    return a + b
+
 logging.basicConfig(
  level=logging.INFO,
  format="%(levelname)s %(message)s"
