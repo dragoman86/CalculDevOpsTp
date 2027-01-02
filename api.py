@@ -14,7 +14,7 @@ cache = redis.Redis(
 
 @api.get("/health")
 def health():
-    return jsonify(status="ok")
+    return jsonify(status="ok", version="2")
 
 
 @api.get("/add/<int:a>/<int:b>")
